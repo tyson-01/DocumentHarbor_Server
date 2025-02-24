@@ -11,12 +11,22 @@ from modules.logger import log
 
 # Retrieve config variables
 config = configparser.ConfigParser()
-config.read(os.path.join(os.path.dirname(__file__), "config", "config.ini"))
-root_directory = config.get("ServerConfig", "root_directory")
-document_extracting = config.getboolean("ServerConfig", "document_extracting")
+config_path = os.path.join(os.path.dirname(__file__), "config", "config.ini")
+
+if not config.read(config_path):
+    log(f"Error: Configuration file not found at {config_path}")
+    raise FileNotFoundError(f"Configuration file not found at {config_path}")
+
+try:
+    root_directory = config.get("ServerConfig", "root_directory")
+    document_extracting = config.getboolean("ServerConfig", "document_extracting")
+except Exception as e:
+    log(f"Error reading configuration: {e}")
+    raise
 
 
 
+# Flask app initialization
 app = Flask(__name__)
 
 
@@ -138,10 +148,9 @@ def processing_method_create_pdfs(identifier):
             log(f"Extracting: {image_path}")
             try:
                 extract_document(image_path)
+                log(f"Successful: {image_path}")
             except Exception as e:
                 log(f"Error in {image_path} extraction: {e}")
-            else:
-                log(f"Successful: {image_path}")
 
         log(f"Converting: {image_path}")
         jpg_to_pdf(image_path)
