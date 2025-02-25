@@ -1,5 +1,6 @@
 import os
 import configparser
+from threading import Thread
 from flask import Flask, jsonify, request
 from PIL import Image, ImageOps
 from PyPDF2 import PdfMerger
@@ -113,9 +114,11 @@ def send_end_signal():
             case "LEAVE_AS_IMAGES":
                 processing_method_leave_as_images(identifier)
             case "CREATE_PDFS":
-                processing_method_create_pdfs(identifier)
+                thread = Thread(target=processing_method_create_pdfs, args=(identifier,))
+                thread.start()
             case "MERGE_PDFS":
-                processing_method_merge_pdfs(identifier)
+                thread = Thread(target=processing_method_merge_pdfs, args=(identifier,))
+                thread.start()
             case _:
                 print(f"Invalid processing method: {processing_method}")
                 return "Failure", 500
