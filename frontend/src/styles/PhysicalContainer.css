@@ -1,0 +1,12 @@
+.physical-container {
+  display: flex;
+  flex-direction: column;
+  height: 95vh; /* Full viewport height */
+  width: 95%;
+  max-width: 1200px; /* Maximum width */
+
+  background-color: #a79056;
+  border-radius: 5px;
+  box-shadow: rgba(0, 0, 0, 0.377) 10px 10px 8px,
+    #ffffff 3px 3px 4px 0px inset, #a79056 -6.4px -6.4px 16px 0px inset;
+}

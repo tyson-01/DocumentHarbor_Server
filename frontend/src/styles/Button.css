@@ -1,0 +1,83 @@
+/*  
+    Citation: Stole from Praashoo7 via: https://uiverse.io/Praashoo7/average-swan-99
+    Who in turn took it from Teenage Engineering's design.
+    I have adapted it to match their EP-1320 Medieval's look.
+*/
+.button-te-cutout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 5em;
+    height:5em;
+    background-color: #171717;
+    border-radius: 3px;
+}
+
+.button-te {
+    display: flex;
+    justify-content: center;
+    width: 5.7em;
+    height: 5.7em;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    font-family: Montserrat;
+    transition: 0.1s ease-in-out;
+}
+
+.button-te-text {
+    color: white;
+    padding-top: 0.9em;
+    letter-spacing: 0.075em;
+    font-size: 1em;
+    font-weight: 600;
+    transition: 0.1s ease-in-out;
+}
+.button-te:active .button-te-text {
+    transform: translateY(0.5px);
+}
+
+.brown {
+    background-color: #33221c;
+    box-shadow: rgba(0, 0, 0, 0.377) 10px 10px 8px,
+        #ffffff 1.5px 1.5px 2px 0px inset, #33221c -3.2px -3.2px 8px 0px inset;
+}
+.brown:active {
+    box-shadow: rgba(0, 0, 0, 0.377) 0px 0px 0px, inset 0.5px 0.5px 4px #000000,
+    #33221c -3.2px -3.2px 8px 0px inset;
+}
+
+.red {
+    background-color: #971305;
+    box-shadow: rgba(0, 0, 0, 0.377) 10px 10px 8px,
+        #ffffff 1.5px 1.5px 2px 0px inset, #971305 -3.2px -3.2px 8px 0px inset;
+}
+.red:active {
+    box-shadow: rgba(0, 0, 0, 0.377) 0px 0px 0px, inset 0.5px 0.5px 4px #000000,
+    #971305 -3.2px -3.2px 8px 0px inset;
+}
+
+.green {
+    background-color: #161f1c;
+    box-shadow: rgba(0, 0, 0, 0.377) 10px 10px 8px,
+        #ffffff 1.5px 1.5px 2px 0px inset, #161f1c -3.2px -3.2px 8px 0px inset;
+}
+.green:active {
+    box-shadow: rgba(0, 0, 0, 0.377) 0px 0px 0px, inset 0.5px 0.5px 4px #000000,
+    #161f1c -3.2px -3.2px 8px 0px inset;
+}
+
+.white {
+    background-color: #dfd2c2;
+    box-shadow: rgba(0, 0, 0, 0.377) 10px 10px 8px,
+        #ffffff 1.5px 1.5px 2px 0px inset, #dfd2c2 -3.2px -3.2px 8px 0px inset;
+}
+.white:active {
+    box-shadow: rgba(0, 0, 0, 0.377) 0px 0px 0px, inset 0.5px 0.5px 4px #000000,
+    #dfd2c2 -3.2px -3.2px 8px 0px inset;
+}
+.white .button-te-text {
+    color: #161f1c;
+    
+}

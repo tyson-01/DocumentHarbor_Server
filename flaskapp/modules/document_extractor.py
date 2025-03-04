@@ -3,8 +3,9 @@ import numpy as np
 from PIL import Image, ImageOps
 
 class DocumentExtractor:
-    def __init__(self, image_path):
+    def __init__(self, image_path, target_path):
         self.image_path = image_path
+        self.target_path = target_path
         self.colour_image = None
         self.grey_image = None
         self.document_corners = None
@@ -95,6 +96,26 @@ class DocumentExtractor:
             dst_corners = self.get_destination_points(self.document_corners)
             cropped_image = self.apply_perspective_transform(self.document_corners, dst_corners)
 
-            cv2.imwrite(self.image_path, cropped_image)
+            cv2.imwrite(self.target_path, cropped_image)
         else:
             raise self.DocumentCornerExtractionError(f"[Error] Could not get corners from image: {self.image_path}")
+        
+        return {
+            "top_left": tuple(map(float, self.document_corners[0])),
+            "bottom_left": tuple(map(float, self.document_corners[1])),
+            "top_right": tuple(map(float, self.document_corners[2])),
+            "bottom_right": tuple(map(float, self.document_corners[3]))
+        }
+    
+    def reextract_document(self, json_document_corners):
+        self.load_image()
+        self.document_corners = self.sort_corners(np.array(json_document_corners, dtype=np.float32))
+        dst_corners = self.get_destination_points(self.document_corners)
+        cropped_image = self.apply_perspective_transform(self.document_corners, dst_corners)
+        cv2.imwrite(self.target_path, cropped_image)
+        return {
+            "top_left": tuple(map(float, self.document_corners[0])),
+            "bottom_left": tuple(map(float, self.document_corners[1])),
+            "top_right": tuple(map(float, self.document_corners[2])),
+            "bottom_right": tuple(map(float, self.document_corners[3]))
+        }
