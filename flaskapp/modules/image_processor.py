@@ -1,6 +1,7 @@
 import os
+import re
 from PIL import Image, ImageOps
-from PyPDF2 import PdfMerger
+from pypdf import PdfWriter
 from modules.logger import log
 from modules.document_extractor import DocumentExtractor
 from modules.meta_data_manager import MetaDataManager
@@ -9,6 +10,17 @@ class ImageProcessor:
     def __init__(self, root_directory, document_extracting):
         self.root_directory = root_directory
         self.document_extracting = document_extracting
+
+    @staticmethod
+    def session_files(directory, name_root, extension):
+        """Get the session's <name_root>_<n>.<extension> files, sorted by page number"""
+        pattern = re.compile(rf"^{re.escape(name_root)}_(\d+)\.{re.escape(extension)}$", re.IGNORECASE)
+        pages = []
+        for file_name in os.listdir(directory):
+            match = pattern.match(file_name)
+            if match:
+                pages.append((int(match.group(1)), file_name))
+        return [file_name for _, file_name in sorted(pages)]
 
     def process_images(self, identifier, unique_id, processing_method):
         path, image_name_root = self._get_path_and_name(identifier)
@@ -41,8 +53,7 @@ class ImageProcessor:
             original_dir = meta_data_manager.get_originals_dir()
             resulting_dir = meta_data_manager.get_resulting_dir()
 
-            image_files = [f for f in os.listdir(original_dir)]
-            for image_file in image_files:
+            for image_file in self.session_files(original_dir, image_name_root, "jpg"):
                 image_path = os.path.join(original_dir, image_file)
                 target_path = os.path.join(resulting_dir, image_file)
 
@@ -66,55 +77,42 @@ class ImageProcessor:
         else:
             meta_data_manager.update_default_coordinates()
             meta_data_manager.copy_files_to_resulting()
-        
-        meta_data_manager.copy_files_to_destination(path)
 
-        image_files = [f for f in os.listdir(path) if f.startswith(image_name_root) and f.lower().endswith(".jpg")]
-        for image_file in image_files:
-            image_path = os.path.join(path, image_file)
-            self.jpg_to_pdf(image_path)
+        meta_data_manager.copy_files_to_destination(path)
+        self._convert_session_jpgs_to_pdfs(path, image_name_root)
 
     def _process_images_merge_pdfs(self, path, meta_data_manager, image_name_root):
         self._process_images_create_pdfs(path, meta_data_manager, image_name_root)
+        self._merge_session_pdfs(path, image_name_root)
+
+    def _convert_session_jpgs_to_pdfs(self, path, image_name_root):
+        for image_file in self.session_files(path, image_name_root, "jpg"):
+            self.jpg_to_pdf(os.path.join(path, image_file))
+
+    def _merge_session_pdfs(self, path, image_name_root):
+        """Merge the session's pdfs into <name_root>.pdf and remove the individual pages"""
         log(f"Merging: {image_name_root}")
         merged_pdf_path = os.path.join(path, f"{image_name_root}.pdf")
-        merger = PdfMerger()
-        pdf_files = [f for f in os.listdir(path) if f.startswith(image_name_root) and f.lower().endswith(".pdf")]
+        pdf_files = self.session_files(path, image_name_root, "pdf")
+        merger = PdfWriter()
         for pdf_file in pdf_files:
-            pdf_file_path = os.path.join(path, pdf_file)
-            merger.append(pdf_file_path)
+            merger.append(os.path.join(path, pdf_file))
         merger.write(merged_pdf_path)
         merger.close()
         for pdf_file in pdf_files:
-            pdf_file_path = os.path.join(path, pdf_file)
-            os.remove(pdf_file_path)
+            os.remove(os.path.join(path, pdf_file))
 
     def jpg_to_pdf(self, path):
         try:
             log(f"Converting: {path} to PDF")
             image = Image.open(path)
             image = ImageOps.exif_transpose(image)
-            pdf_path = path.replace(".jpg", ".pdf")
+            pdf_path = os.path.splitext(path)[0] + ".pdf"
             image.save(pdf_path, "PDF", resolution=100.0)
             os.remove(path)
         except Exception as e:
             log(f"Error converting {path} to PDF: {e}")
 
     def remerge_pdfs(self, path, image_name_root):
-        image_files = [f for f in os.listdir(path) if f.startswith(image_name_root) and f.lower().endswith(".jpg")]
-        for image_file in image_files:
-            image_path = os.path.join(path, image_file)
-            self.jpg_to_pdf(image_path)
-            
-        log(f"Merging: {image_name_root}")
-        merged_pdf_path = os.path.join(path, f"{image_name_root}.pdf")
-        merger = PdfMerger()
-        pdf_files = [f for f in os.listdir(path) if f.startswith(image_name_root) and f.lower().endswith(".pdf")]
-        for pdf_file in pdf_files:
-            pdf_file_path = os.path.join(path, pdf_file)
-            merger.append(pdf_file_path)
-        merger.write(merged_pdf_path)
-        merger.close()
-        for pdf_file in pdf_files:
-            pdf_file_path = os.path.join(path, pdf_file)
-            os.remove(pdf_file_path)
+        self._convert_session_jpgs_to_pdfs(path, image_name_root)
+        self._merge_session_pdfs(path, image_name_root)

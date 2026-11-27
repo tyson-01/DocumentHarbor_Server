@@ -25,7 +25,7 @@ class WebEditor:
     def get_result_images(self, project_id):
         mdm = MetaDataManager(project_id, self.root_directory)
         images = []
-        for image in os.listdir(mdm.get_resulting_dir()):
+        for image in ImageProcessor.session_files(mdm.get_resulting_dir(), mdm.get_project_name(), "jpg"):
             images.append({
                 "name": image,
                 "url": mdm.get_resulting_file(image)

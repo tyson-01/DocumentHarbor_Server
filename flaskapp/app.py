@@ -12,7 +12,9 @@ from modules.logger import log
 class FlaskApp:
     def __init__(self, config_path):
         self.config_manager = ConfigManager(config_path)
-        self.root_directory = self.config_manager.get("ServerConfig", "root_directory")
+        # DOCUMENTHARBOR_ROOT env var overrides the config root, used for testing
+        self.root_directory = os.environ.get("DOCUMENTHARBOR_ROOT") or self.config_manager.get("ServerConfig", "root_directory")
+        log(f"Document root: {self.root_directory}")
         self.document_extracting = self.config_manager.getboolean("ServerConfig", "document_extracting")
 
         self.folder_generator = FolderStructureGenerator(self.root_directory)

@@ -34,13 +34,19 @@ class WebEditorAPI:
         return self.web_editor.update_result_image(project_id, image_name, coordinates)
     
     def serve_image(self, path):
-        safe_path = os.path.normpath(path)
-        if not safe_path.startswith(self.root_directory):
+        # Flask drops the leading "/" of absolute linux paths
+        if not os.path.isabs(path):
+            path = os.sep + path
+
+        # Only serve files inside the root directory
+        real_path = os.path.realpath(path)
+        real_root = os.path.realpath(self.root_directory)
+        if os.path.commonpath([real_path, real_root]) != real_root:
             abort(403)
-        if not os.path.isfile(path):
+        if not os.path.isfile(real_path):
             abort(404)
-        
-        response = send_file(path)
+
+        response = send_file(real_path)
         response.headers['Cache-Control'] = 'no-store, no-cache, must-revalidate, max-age=0'
         response.headers['Pragma'] = 'no-cache'
         response.headers['Expires'] = '0'
