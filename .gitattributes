@@ -1,0 +1,9 @@
+# Normalize line endings: LF everywhere, except Windows scripts
+* text=auto eol=lf
+*.bat text eol=crlf
+
+# Binaries
+*.png binary
+*.jpg binary
+*.webp binary
+*.pdf binary

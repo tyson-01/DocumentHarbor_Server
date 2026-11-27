@@ -3,3 +3,4 @@ flask-cors
 Pillow
 numpy
 opencv-python
+PyPDF2

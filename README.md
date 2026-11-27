@@ -24,8 +24,8 @@ In addition to generating a single PDF from the documents, you also have the abi
 - Python 3.10 or later installed on your computer.
 ### Installation
 1. Clone the server repository: [DocumentHarbor Server](https://github.com/tyson-01/DocumentHarbor_Server)
-2. Edit the config.ini file located in flaskapp\config\config.ini to set your root folder. The app will only have access to this folder and its subfolders. Currently it is set as "D:\Documents\DocumentHarborRoot", replace this placeholder with your desired root folder.
-3. navigate to the local repository and run "runApp" script. This sets up the virtual environment and installs any needed dependencies, as well as running the server.
+2. Edit `flaskapp/config/config.ini` and set `root_directory` to your root folder (e.g. `/home/you/DocumentHarborRoot` on Linux or `D:\Documents\DocumentHarborRoot` on Windows). The app will only have access to this folder and its subfolders.
+3. Navigate to the local repository and run `./runApp.sh` (Linux) or `runApp.bat` (Windows). This sets up the virtual environment and installs any needed dependencies, as well as running the server.
 4. Note the IP address and port the server is running on as this will be required for the app setup below. From an example output snippet from the server terminal we would need to extract the information "192.168.1.39:5000":
 >...  
 > \* Running on all addresses (0.0.0.0)  
@@ -40,11 +40,11 @@ In addition to generating a single PDF from the documents, you also have the abi
 ### Installation
 1. Clone the app repository: [DocumentHarbor App](https://github.com/tyson-01/DocumentHarbor_App)
 2. Open the project in Android Studio.
-3. In the file app\java\com\example\documentharbor\servercommunication\ApiClient.java set the variable "BASE_URL" to the IP address and port noted in step 4 of the server installation. Currently it is set to the placeholder in the example.
+3. In the file app/src/main/java/com/example/documentharbor/servercommunication/ApiClient.java set the variable "BASE_URL" to the IP address and port noted in step 4 of the server installation. Currently it is set to the placeholder in the example.
 4. Build and run the app on your android device.
 
 ## Use
-1. Start server by navigating to where you downloaded DocumentHarbor_Server and run the runApp.bat script.
+1. Start server by navigating to where you downloaded DocumentHarbor_Server and run the runApp script (`runApp.sh` or `runApp.bat`).
 2. Start the app on your android device.
 3. Define a session name/document name.
 4. Navigate to where you wish to store your new document(s).
