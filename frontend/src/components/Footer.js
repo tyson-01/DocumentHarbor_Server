@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useContext } from 'react';
+import LogContext from '../context/LogContext';
 import '../styles/Footer.css';
 import Button from './Button';
 
@@ -13,6 +14,8 @@ function Footer({
   onQuitEdit,
   onExtractImage
 }) {
+  const { addLog } = useContext(LogContext);
+
   /**
    * Handles the Edit button click.
    * - If in 'overview' and a project is selected, transitions to the project view.
@@ -23,6 +26,8 @@ function Footer({
       onViewProject();
     } else if (currentView === 'project') {
       onEditImage();
+    } else {
+      addLog("You must select a project to edit.")
     }
   };
 

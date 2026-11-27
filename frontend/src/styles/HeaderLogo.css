@@ -1,0 +1,49 @@
+.header-logo {
+    width: 60%;
+    padding: 10px;
+    background-color: #161f1c;
+    box-shadow: #ffffff 3px 1px 3px 0px inset, #1018169f 0px -7px 2px -4px inset;
+    position: relative;
+    background-image: 
+        repeating-linear-gradient(45deg, 
+            rgba(255, 255, 255, 0.05) 0px, 
+            rgba(255, 255, 255, 0.05) 1px, 
+            rgba(0, 0, 0, 0.05) 1px, 
+            rgba(0, 0, 0, 0.05) 2px
+        );
+    background-size: 10px 10px;
+}
+
+.header-logo p {
+    font-family: monospace;
+    color: darkgray;
+    position: absolute;
+    top: 0;
+    left: 0;
+    margin: 10px;
+    background-image: 
+        repeating-linear-gradient(45deg, 
+            rgba(255, 255, 255, 0.05) 0px, 
+            rgba(255, 255, 255, 0.05) 1px, 
+            rgba(0, 0, 0, 0.05) 1px, 
+            rgba(0, 0, 0, 0.05) 2px
+        );
+    background-size: 10px 10px;
+}
+
+.header-logo h3 {
+    color: white;
+    font-family: Montserrat;
+    position: absolute;
+    bottom: 0;
+    right: 20px;
+    margin: 20px; 
+    background-image: 
+        repeating-linear-gradient(45deg, 
+            rgba(255, 255, 255, 0.05) 0px, 
+            rgba(255, 255, 255, 0.05) 1px, 
+            rgba(0, 0, 0, 0.05) 1px, 
+            rgba(0, 0, 0, 0.05) 2px
+        );
+    background-size: 10px 10px;
+}

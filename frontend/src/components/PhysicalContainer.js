@@ -1,10 +1,13 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useContext } from 'react';
 import '../styles/PhysicalContainer.css';
 import Header from './Header';
 import Main from './Main';
 import Footer from './Footer';
+import LogContext from '../context/LogContext';
 
 function PhysicalContainer() {
+  const { addLog } = useContext(LogContext);
+
   // Manages the current view state: 'overview', 'project', or 'edit'
   const [currentView, setCurrentView] = useState('overview')
 
@@ -46,8 +49,11 @@ function PhysicalContainer() {
       
       const data = await response.json();
       setProjects(data);
+
+      addLog(`${data.length} recent projects found.`)
     } catch (error) {
       console.error("Error fetching projects:", error);
+      addLog("Error fetching projects.")
     } finally {
       setLoading(false);
     }
@@ -76,6 +82,7 @@ function PhysicalContainer() {
       const data = await response.json();
       setImages(data || []);
       setCurrentImageIndex(0);
+      addLog(`${data.length} images available.`)
     } catch (error) {
       console.error("Error fetching images:", error);
     } finally {
@@ -99,6 +106,9 @@ function PhysicalContainer() {
    */
   const viewSelectedProject = () => {
     if (selectedProjectId) {
+      const projectName = projects.find(project => project.id === selectedProjectId).name;
+      addLog(`Viewing ${projectName}`);
+      
       fetchImages(selectedProjectId);
       setCurrentView('project');
     }
@@ -128,6 +138,7 @@ function PhysicalContainer() {
 
   // Exits edit mode without saving changes
   const quitEdit = () => {
+    addLog("Changes discarded");
     setCoordinates([]);
     setCurrentView('project');
   };
@@ -139,9 +150,7 @@ function PhysicalContainer() {
   const submitNewCoordinates = async () => {
     try {
       const imageName = images[currentImageIndex].name;
-
-      console.log(`Submitting coordinates for Project: ${selectedProjectId}, Image: ${imageName}`);
-      console.log('Coordinates:', coordinates);
+      addLog(`Submitted ${imageName} for re-extraction.`)
 
       // Note we don't actually need the response, this is just for debugging
       const response = await fetch(`http://localhost:5000/projects/${selectedProjectId}/${imageName}/update_result_image`, {
@@ -149,19 +158,19 @@ function PhysicalContainer() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ coordinates }),
       });
-      console.log(response)
 
       if (response.ok) {
-        console.log('Coordinates updated successfully');
+        addLog(`Extraction of ${imageName} complete.`);
+
         setCoordinates([]);
         setCurrentView('project');
       } else {
         console.error('Error updating coordinates, backend issue');
-        alert(`Failed to update coordinates`);
+        addLog(`Extraction of ${imageName} failed.`);
       }
     } catch (error) {
       console.error('Network error:', error);
-      alert('Network error when trying to save coordinates.');
+      addLog(`Extraction failed due to network error.`);
     }
   };
 

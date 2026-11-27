@@ -1,10 +1,13 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
+import { LogProvider } from './context/LogContext';
 import App from './components/App';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
-    <App />
+    <LogProvider>
+      <App />
+    </LogProvider>
   </React.StrictMode>
 );

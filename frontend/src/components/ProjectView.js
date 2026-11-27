@@ -2,6 +2,7 @@ import React from 'react';
 import '../styles/ProjectView.css';
 
 function ProjectView({ projectName, currentImage }) {
+
   const imageUrl = currentImage
     ? `http://localhost:5000/projects/images/${encodeURIComponent(currentImage.url)}?t=$`
     : null;
