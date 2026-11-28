@@ -1,0 +1,29 @@
+.ink {
+    display: inline-block;
+    transform-origin: left center;
+    animation: ink-gather calc(var(--ink-time) * 1.6) ease-out both;
+}
+
+.ink.fading {
+    animation: ink-diffuse var(--ink-time) ease-in both;
+}
+
+@keyframes ink-gather {
+    0% {
+        opacity: 0;
+        filter: blur(4px);
+        transform: scaleX(1.3);
+    }
+    50% {
+        opacity: 0.6;
+        filter: blur(1.5px);
+    }
+}
+
+@keyframes ink-diffuse {
+    to {
+        opacity: 0;
+        filter: blur(4px);
+        transform: scaleX(1.3);
+    }
+}

@@ -1,0 +1,163 @@
+/* Smoked glass strip under the green plate */
+.readout {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    height: 48px;
+    padding: 0 28px;
+    background: linear-gradient(180deg, #2a110c 0%, #1b0907 50%, #130605 100%);
+    box-shadow:
+        inset 0 6px 10px rgba(0, 0, 0, 0.55),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+    color: #ff4a26;
+    text-shadow: 0 0 6px rgba(255, 60, 20, 0.65);
+    font-family: ui-monospace, 'DejaVu Sans Mono', 'Liberation Mono', monospace;
+    overflow: hidden;
+}
+
+/* Reflection on the glass */
+.readout::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(90deg, rgba(255, 255, 255, 0.96) 0px, rgba(255, 255, 255, 0.86) 1px,
+            rgba(255, 255, 255, 0.65) 2px, rgba(255, 255, 255, 0.35) 3px,
+            rgba(255, 255, 255, 0.17) 4px, rgba(255, 255, 255, 0) 5px),
+        linear-gradient(100deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0) 38%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0) 30%);
+    pointer-events: none;
+}
+
+.readout-screw {
+    position: absolute;
+    left: 50%;
+    width: 6px;
+    height: 6px;
+    margin-left: -3px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #3b2a26 0%, #0a0403 75%);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.readout-screw.top { top: 4px; }
+.readout-screw.bottom { bottom: 4px; }
+
+.readout-icons {
+    display: flex;
+    gap: 10px;
+}
+
+.readout-icon {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+    color: rgba(255, 74, 38, 0.1);
+    transition: color 0.15s steps(2);
+}
+
+.readout-icon.on {
+    color: #ff4a26;
+    filter: drop-shadow(0 0 3px rgba(255, 60, 20, 0.7));
+    animation: vfd-on 0.22s steps(1) both;
+}
+
+.readout:not([data-phase="open"]) .readout-icon {
+    color: rgba(255, 74, 38, 0.32);
+    animation: segment-test 0.24s steps(1) infinite;
+}
+
+.readout-mode {
+    min-width: 7.5em;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-size: 0.9em;
+}
+
+.readout-title {
+    flex: 1;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    opacity: 0.85;
+}
+
+.segments {
+    position: relative;
+    font-size: 1.5em;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+}
+
+.segments-ghost {
+    color: rgba(255, 74, 38, 0.1);
+    text-shadow: none;
+    transition: color 0.15s steps(2);
+}
+
+.segments-value {
+    position: absolute;
+    right: 0;
+    top: 0;
+}
+
+/* Lights up with a short flicker, like a vacuum fluorescent display */
+.vfd {
+    animation: vfd-on 0.22s steps(1) both;
+}
+
+@keyframes vfd-on {
+    0% { opacity: 0; }
+    20% { opacity: 0.8; }
+    35% { opacity: 0.15; }
+    55% { opacity: 1; }
+    70% { opacity: 0.55; }
+    85% { opacity: 1; }
+}
+
+/* Segment test while the mechanism moves */
+.readout:not([data-phase="open"]) .segments-ghost {
+    color: rgba(255, 74, 38, 0.32);
+    text-shadow: 0 0 4px rgba(255, 60, 20, 0.35);
+    animation: segment-test 0.24s steps(1) infinite;
+}
+
+@keyframes segment-test {
+    50% { color: rgba(255, 74, 38, 0.14); text-shadow: none; }
+}
+
+.readout-chaser {
+    display: flex;
+    gap: 5px;
+}
+
+.readout-chaser i {
+    width: 9px;
+    height: 4px;
+    background: rgba(255, 74, 38, 0.12);
+    animation: chase 0.6s steps(1) infinite;
+}
+
+.readout-chaser i:nth-child(2) { animation-delay: 0.1s; }
+.readout-chaser i:nth-child(3) { animation-delay: 0.2s; }
+.readout-chaser i:nth-child(4) { animation-delay: 0.3s; }
+.readout-chaser i:nth-child(5) { animation-delay: 0.4s; }
+.readout-chaser i:nth-child(6) { animation-delay: 0.5s; }
+
+@keyframes chase {
+    0% {
+        background: #ff4a26;
+        box-shadow: 0 0 6px rgba(255, 60, 20, 0.7);
+    }
+    17% {
+        background: rgba(255, 74, 38, 0.12);
+        box-shadow: none;
+    }
+}

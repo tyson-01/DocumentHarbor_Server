@@ -1,0 +1,64 @@
+.device {
+    --body: #a79056;
+    --ink: #1d2621;
+
+    position: relative;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    height: calc(95vh - 18px);
+    width: 95%;
+    max-width: 1200px;
+    margin-bottom: 18px;
+    user-select: none;
+
+    background-color: var(--body);
+    background-image:
+        repeating-linear-gradient(-45deg,
+            rgba(255, 255, 255, 0.05) 0px,
+            rgba(255, 255, 255, 0.05) 1px,
+            rgba(0, 0, 0, 0.05) 2px,
+            rgba(0, 0, 0, 0.05) 1px);
+    background-size: 5px 5px;
+
+    border-radius: 5px;
+    box-shadow: #ffffff 3px 3px 4px 0px inset, var(--body) -6.4px -6.4px 16px 0px inset,
+        /* Front edge of the body, about a centimetre thick */
+        0 1px 0 #c2ab72,
+        0 2px 0 #927c48, 0 3px 0 #8e7845, 0 4px 0 #897442, 0 5px 0 #847040,
+        0 6px 0 #806c3d, 0 7px 0 #7c683a, 0 8px 0 #776437, 0 9px 0 #726034,
+        0 10px 0 #6e5c31, 0 11px 0 #6a582e, 0 12px 0 #65542c, 0 13px 0 #605029,
+        0 14px 0 #5c4c26,
+        0 15px 0 #4f4220,
+        /* Resting on the desk, lit from the top left */
+        2px 16px 2px rgba(0, 0, 0, 0.45),
+        8px 22px 14px rgba(0, 0, 0, 0.28),
+        18px 36px 40px rgba(0, 0, 0, 0.18);
+}
+
+/* Faint moulding line along the front edge */
+.device::after {
+    content: '';
+    position: absolute;
+    left: 6px;
+    right: 6px;
+    top: calc(100% + 7px);
+    height: 1px;
+    background: rgba(0, 0, 0, 0.12);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
+    pointer-events: none;
+}
+
+/* Green plate, console and readout are one piece, a couple of millimetres proud of the body */
+.device-upper {
+    margin-top: 2vh;
+    box-shadow:
+        0 1px 0 #0b0504, 0 2px 0 #0b0504,
+        0 3px 2px rgba(0, 0, 0, 0.3);
+}
+
+.device-top {
+    display: flex;
+    height: 15vh;
+    min-height: 110px;
+    overflow: hidden;
+}

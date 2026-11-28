@@ -1,0 +1,188 @@
+.screen-bay {
+    position: relative;
+    min-height: 0;
+    margin: 26px 18px 0;
+}
+
+/* Printed corner marks around the mounting area */
+.screen-bay::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.55;
+    pointer-events: none;
+    --mark: linear-gradient(var(--ink), var(--ink));
+    background:
+        var(--mark) top left / 16px 2px no-repeat,
+        var(--mark) top left / 2px 16px no-repeat,
+        var(--mark) top right / 16px 2px no-repeat,
+        var(--mark) top right / 2px 16px no-repeat,
+        var(--mark) bottom left / 16px 2px no-repeat,
+        var(--mark) bottom left / 2px 16px no-repeat,
+        var(--mark) bottom right / 16px 2px no-repeat,
+        var(--mark) bottom right / 2px 16px no-repeat;
+}
+
+.screen-content {
+    position: absolute;
+    inset: 0;
+    padding: 20px 24px;
+}
+
+/*
+ * The mechanism. Parts carry their slot index as --i so they move in turn.
+ * Closing: print fades into the plastic, caps sink, leaves close, seams fade.
+ * Opening runs it backwards. A .swap only sinks and raises the caps.
+ */
+.screen-bay[data-phase="opening"] {
+    --rise-after: calc(var(--seam) + var(--leaf));
+}
+
+.screen-bay .swap[data-phase="opening"] {
+    --rise-after: 0ms;
+}
+
+/* Caps */
+.screen-bay[data-phase="closing"] .cap,
+.screen-bay[data-phase="closed"] .cap,
+.screen-bay .swap[data-phase="closing"] .cap,
+.screen-bay .swap[data-phase="closed"] .cap,
+.screen-bay .cap.down {
+    transform: scale(0.86);
+    filter: brightness(0.18);
+    box-shadow: none;
+}
+
+.screen-bay[data-phase="closing"] .cap,
+.screen-bay .swap[data-phase="closing"] .cap {
+    transition: transform var(--retract) cubic-bezier(0.55, 0, 0.8, 0.3),
+        filter var(--retract) ease-in,
+        box-shadow calc(var(--retract) / 2) ease-in;
+    transition-delay: calc(var(--i, 0) * var(--stagger));
+}
+
+.screen-bay[data-phase="opening"] .cap,
+.screen-bay .swap[data-phase="opening"] .cap {
+    transition: transform var(--retract) cubic-bezier(0.25, 1.35, 0.5, 1),
+        filter var(--retract) ease-out,
+        box-shadow var(--retract) ease-out;
+    transition-delay: calc(var(--rise-after, 0ms) + var(--i, 0) * var(--stagger));
+}
+
+/* Hatch leaves */
+.screen-bay[data-phase="closing"] .hatch-leaf,
+.screen-bay[data-phase="closed"] .hatch-leaf,
+.screen-bay .hatch.sealed .hatch-leaf {
+    transform: none;
+}
+
+.screen-bay[data-phase="closing"] .hatch-leaf {
+    transition-delay: calc(var(--retract) + var(--i, 0) * var(--stagger));
+}
+
+.screen-bay[data-phase="opening"] .hatch-leaf {
+    transition-delay: calc(var(--seam) + var(--i, 0) * var(--stagger));
+}
+
+/* Seams show once the leaves meet, then fade as the surface settles flush */
+.screen-bay[data-phase="closing"] .hatch::after {
+    animation: seam-settle var(--seam) ease-out both;
+    animation-delay: calc(var(--retract) + var(--leaf) + var(--i, 0) * var(--stagger));
+}
+
+.screen-bay[data-phase="closed"] .hatch::after {
+    opacity: 0.2;
+}
+
+.screen-bay[data-phase="opening"] .hatch::after {
+    animation: seam-break var(--seam) ease-in both;
+    animation-delay: calc(var(--i, 0) * var(--stagger));
+}
+
+.screen-bay[data-phase="open"] .hatch.sealed::after,
+.screen-bay .swap .hatch.sealed::after {
+    opacity: 0.45;
+    animation: none;
+}
+
+@keyframes seam-settle {
+    0% { opacity: 0; }
+    1% { opacity: 1; }
+    100% { opacity: 0.2; }
+}
+
+@keyframes seam-break {
+    0% { opacity: 0.2; }
+    90% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+/* LEDs iris shut */
+.screen-bay .led::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 0 var(--body);
+    transition: box-shadow var(--leaf) cubic-bezier(0.7, 0, 0.3, 1);
+}
+
+.screen-bay[data-phase="closing"] .led::after,
+.screen-bay[data-phase="closed"] .led::after,
+.screen-bay .empty .led::after {
+    box-shadow: inset 0 0 0 7px var(--body), 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+.screen-bay[data-phase="closing"] .led.on,
+.screen-bay[data-phase="closed"] .led.on {
+    box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+.screen-bay[data-phase="closing"] .led::after,
+.screen-bay[data-phase="closing"] .led.on {
+    transition-delay: calc(var(--retract) + var(--i, 0) * var(--stagger));
+}
+
+.screen-bay[data-phase="opening"] .led::after {
+    transition-delay: calc(var(--seam) + var(--i, 0) * var(--stagger));
+}
+
+/* Printed text diffuses back into the plastic */
+.screen-bay .print {
+    transform-origin: left center;
+    transition: opacity var(--ink-time) ease-out, filter var(--ink-time) ease-out,
+        transform var(--ink-time) ease-out;
+}
+
+.screen-bay[data-phase="closing"] .print,
+.screen-bay[data-phase="closed"] .print,
+.screen-bay .swap[data-phase="closing"] .print,
+.screen-bay .swap[data-phase="closed"] .print {
+    opacity: 0;
+    filter: blur(3px);
+    transform: scaleX(1.25);
+    transition-timing-function: ease-in;
+    transition-delay: calc(var(--i, 0) * var(--stagger));
+}
+
+.screen-bay[data-phase="opening"] .print,
+.screen-bay .swap[data-phase="opening"] .print {
+    transition-delay: calc(var(--rise-after, 0ms) + var(--retract) + var(--i, 0) * var(--stagger));
+}
+
+.screen-message {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    font-family: Montserrat, sans-serif;
+    font-weight: 500;
+    font-size: 1.1em;
+    text-transform: lowercase;
+    color: var(--ink);
+}
+
+.screen-bay .screen-message {
+    transform-origin: center;
+}

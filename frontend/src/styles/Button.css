@@ -21,8 +21,8 @@
     border-radius: 10px;
     border: none;
     outline: none;
-    cursor: pointer;
-    font-family: Montserrat;
+    cursor: default;
+    font-family: Montserrat, sans-serif;
     transition: 0.1s ease-in-out;
 }
 
@@ -34,7 +34,8 @@
     font-weight: 600;
     transition: 0.1s ease-in-out;
 }
-.button-te:active .button-te-text {
+.button-te:active .button-te-text,
+.button-te.pressed .button-te-text {
     transform: translateY(0.5px);
 }
 
@@ -43,7 +44,8 @@
     box-shadow: rgba(0, 0, 0, 0.377) 10px 10px 8px,
         #ffffff 1.5px 1.5px 2px 0px inset, #33221c -3.2px -3.2px 8px 0px inset;
 }
-.brown:active {
+.brown:active,
+.brown.pressed {
     box-shadow: rgba(0, 0, 0, 0.377) 0px 0px 0px, inset 0.5px 0.5px 4px #000000,
     #33221c -3.2px -3.2px 8px 0px inset;
 }
@@ -53,7 +55,8 @@
     box-shadow: rgba(0, 0, 0, 0.377) 10px 10px 8px,
         #ffffff 1.5px 1.5px 2px 0px inset, #971305 -3.2px -3.2px 8px 0px inset;
 }
-.red:active {
+.red:active,
+.red.pressed {
     box-shadow: rgba(0, 0, 0, 0.377) 0px 0px 0px, inset 0.5px 0.5px 4px #000000,
     #971305 -3.2px -3.2px 8px 0px inset;
 }
@@ -63,7 +66,8 @@
     box-shadow: rgba(0, 0, 0, 0.377) 10px 10px 8px,
         #ffffff 1.5px 1.5px 2px 0px inset, #161f1c -3.2px -3.2px 8px 0px inset;
 }
-.green:active {
+.green:active,
+.green.pressed {
     box-shadow: rgba(0, 0, 0, 0.377) 0px 0px 0px, inset 0.5px 0.5px 4px #000000,
     #161f1c -3.2px -3.2px 8px 0px inset;
 }
@@ -73,11 +77,19 @@
     box-shadow: rgba(0, 0, 0, 0.377) 10px 10px 8px,
         #ffffff 1.5px 1.5px 2px 0px inset, #dfd2c2 -3.2px -3.2px 8px 0px inset;
 }
-.white:active {
+.white:active,
+.white.pressed {
     box-shadow: rgba(0, 0, 0, 0.377) 0px 0px 0px, inset 0.5px 0.5px 4px #000000,
     #dfd2c2 -3.2px -3.2px 8px 0px inset;
 }
 .white .button-te-text {
     color: #161f1c;
     
+}
+.button-te.live {
+    cursor: pointer;
+}
+
+.button-te.live:hover {
+    filter: brightness(1.08);
 }

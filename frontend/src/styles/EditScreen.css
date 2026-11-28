@@ -1,0 +1,14 @@
+.edit-screen {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.edit-canvas {
+    display: block;
+    border-radius: 2px;
+    box-shadow: 4px 6px 8px rgba(0, 0, 0, 0.45);
+    touch-action: none;
+}

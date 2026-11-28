@@ -1,11 +1,11 @@
 import React from 'react';
 import '../styles/App.css';
-import PhysicalContainer from './PhysicalContainer';
+import Device from './Device';
 
 function App() {
   return (
     <div className="app">
-      <PhysicalContainer />
+      <Device />
     </div>
   );
 }

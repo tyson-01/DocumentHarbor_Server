@@ -8,7 +8,8 @@
     background-color: #000;
     box-shadow: #ffffff 0px 4px 3px -3px inset, #000 0px -10px 2px -4px inset;
     color: #03A062;
-    font-family: 'monospace';
+    font-family: ui-monospace, 'DejaVu Sans Mono', 'Liberation Mono', monospace;
+    font-size: 0.85em;
     position: relative;
 }
 
@@ -51,4 +52,18 @@
 .log-console div {
     margin-bottom: 5px;
     text-shadow: 0 0 5px rgba(178, 234, 212, 0.3);
+}
+.console-cursor {
+    display: inline-block;
+    width: 0.55em;
+    height: 1em;
+    margin-left: 2px;
+    vertical-align: text-bottom;
+    background-color: #03A062;
+    box-shadow: 0 0 5px rgba(3, 160, 98, 0.6);
+    animation: cursor-blink 1s steps(1) infinite;
+}
+
+@keyframes cursor-blink {
+    50% { opacity: 0; }
 }

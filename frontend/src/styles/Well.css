@@ -1,0 +1,26 @@
+/* Hole a part rises out of. It reshapes to the next part while that is down. */
+.well {
+    position: relative;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    border-radius: 4px;
+    background-color: #171717;
+    box-shadow: inset 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.well.reshaping {
+    transition: width var(--retract) cubic-bezier(0.7, 0, 0.3, 1),
+        height var(--retract) cubic-bezier(0.7, 0, 0.3, 1);
+}
+
+.well > .cap {
+    transition: transform var(--retract) cubic-bezier(0.25, 1.35, 0.5, 1),
+        filter var(--retract) ease-out,
+        box-shadow var(--retract) ease-out;
+    transition-delay: calc(var(--leaf) * 0.7);
+}
+
+/* Sinking needs no wait for the leaves */
+.well > .cap.down {
+    transition-delay: 0ms;
+}

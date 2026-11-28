@@ -1,0 +1,24 @@
+.key {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+/* LED sits over the key's left edge, the label prints to its right */
+.key-legend {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    width: 5.7em;
+    height: 1.2em;
+    white-space: nowrap;
+}
+
+.key-legend-text {
+    font-family: Montserrat, sans-serif;
+    font-size: 0.95em;
+    font-weight: 500;
+    text-transform: lowercase;
+    color: var(--ink);
+}
